@@ -30,7 +30,13 @@ git clone https://github.com/hectorfuentesz/generador-pino.git
 cd generador-pino
 ```
 
-Abre `index.html` directamente en tu navegador (o usa una extensión como Live Server).
+Inicia un servidor local (o usa una extensión como Live Server):
+
+```bash
+python3 -m http.server 8000
+```
+
+Abre `http://localhost:8000` en tu navegador. Abrir `index.html` con doble clic no funciona, porque los navegadores bloquean los módulos ES sin un servidor.
 
 ## Pruebas unitarias
 
