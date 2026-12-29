@@ -25,7 +25,7 @@ generador-pino/
 ## Ejecución local
 
 ```bash
-git clone [https://github.com/hectorfuentesz/generador-pino.git](https://github.com/hectorfuentesz/generador-pino.git)
+git clone https://github.com/hectorfuentesz/generador-pino.git
 cd generador-pino
 ```
 
