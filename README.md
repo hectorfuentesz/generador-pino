@@ -1,42 +1,40 @@
-# Generador de Pino
+# Generador de Pino Navideño
 
-Utilidad modular en Python para generar pinos navideños en texto plano con dimensiones personalizables, simetría por paridad, tronco opcional y validación estricta de entradas.
+Aplicación web interactiva desarrollada con **HTML5, CSS3 y JavaScript Vanilla** (cero dependencias externas) para generar un pino de Navidad personalizable a partir de `Alto`, `Base` y `Carácter`.
 
-Desarrollado con **Python 3.10+** usando únicamente la librería estándar (cero dependencias externas).
+## Características
+
+- **Lógica pura (`generarPino`)**: devuelve la estructura geométrica en texto plano (`\n`) con interpolación lineal independiente, simetría por paridad (base impar inicia en `1`, base par inicia en `2`) y validación estricta de tipos y rangos.
+- **Interfaz interactiva**: panel de controles (`Alto`, `Base`, `Carácter`, `Ejecutar` y `Reiniciar`), animación de caja de regalo con mensaje *"¡Feliz Navidad!"* y luces navideñas animadas en tiempo real.
+- **Despliegue en la nube**: listo para ejecutarse directamente en **GitHub Pages**.
 
 ## Estructura del proyecto
 
 ```text
 generador-pino/
+├── index.html           # Interfaz principal y controles
+├── styles.css           # Estilos, animaciones de regalo y luces
 ├── src/
-│   ├── __init__.py
-│   └── pino.py          # Lógica pura: generar_pino(alto, base, caracter, incluir_tronco)
+│   ├── pino.js          # Lógica pura: generarPino(alto, base, caracter)
+│   └── app.js           # Control del DOM, validaciones visuales y animaciones
 ├── tests/
-│   └── test_pino.py     # Pruebas unitarias (casos normales, bordes y errores)
-├── main.py              # Punto de entrada interactivo / argumentos CLI
+│   └── pino.test.js     # Pruebas unitarias nativas (node --test)
 └── README.md            # Documentación y ejemplos de uso
 ```
 
-## Ejecución
+## Ejecución local
 
 ```bash
-git clone https://github.com/hectorfuentesz/generador-pino.git
+git clone [https://github.com/hectorfuentesz/generador-pino.git](https://github.com/hectorfuentesz/generador-pino.git)
 cd generador-pino
 ```
 
-**Modo CLI:**
-```bash
-python3 main.py 5 9 "*"
-python3 main.py 5 9 "*" --tronco
-```
-
-**Modo interactivo:**
-```bash
-python3 main.py
-```
+Abre `index.html` directamente en tu navegador (o usa una extensión como Live Server).
 
 ## Pruebas unitarias
 
+Requiere Node.js 18+:
+
 ```bash
-python3 -m unittest discover -s tests -v
+node --test
 ```
