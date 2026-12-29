@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Genera un pino de Navidad en texto a partir de su alto, base y carácter." />
+    <title>Generador de Pino Navideño</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1>Generador de Pino Navideño</h1>
+    </header>
+
+    <main>
+      <form id="formulario" class="controles" novalidate>
+        <div class="campo">
+          <label for="alto">Alto</label>
+          <input id="alto" name="alto" type="number" min="1" max="100" step="1" value="10" placeholder="10" aria-describedby="error" />
+        </div>
+        <div class="campo">
+          <label for="base">Base</label>
+          <input id="base" name="base" type="number" min="1" max="100" step="1" value="10" placeholder="10" aria-describedby="error" />
+        </div>
+        <div class="campo">
+          <label for="caracter">Carácter</label>
+          <input id="caracter" name="caracter" type="text" value="*" placeholder="*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="error" />
+        </div>
+        <button id="ejecutar" class="boton-principal" type="submit">Ejecutar</button>
+        <button id="reiniciar" class="boton-discreto" type="button">Reiniciar</button>
+      </form>
+
+      <p id="error" class="error" role="alert"></p>
+
+      <section id="escenario" class="escenario" data-estado="cerrada" aria-label="Resultado">
+        <p id="leyenda" class="leyenda" aria-live="polite"></p>
+        <div id="caja" class="caja" role="img" aria-label="Caja de regalo cerrada">
+          <div class="caja-tapa"><span class="caja-lazo"></span></div>
+          <div class="caja-cuerpo"></div>
+        </div>
+        <div id="pino" class="pino" role="img" hidden></div>
+      </section>
+    </main>
+
+    <!-- Los navegadores bloquean los módulos ES abiertos con file://; se avisa en vez de fallar en silencio. -->
+    <script
+      type="module"
+      src="./src/app.js"
+      onerror="document.getElementById('error').textContent = 'No se pudo cargar la aplicación. Ábrela desde un servidor local (por ejemplo, Live Server).'"
+    ></script>
+  </body>
+</html>
