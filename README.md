@@ -19,6 +19,7 @@ generador-pino/
 │   └── app.js           # Control del DOM, validaciones visuales y animaciones
 ├── tests/
 │   └── pino.test.js     # Pruebas unitarias nativas (node --test)
+├── package.json         # Módulos ES y script de pruebas (sin dependencias)
 └── README.md            # Documentación y ejemplos de uso
 ```
 
